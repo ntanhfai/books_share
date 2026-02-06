@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Direct API</title>
+</head>
+
+<body>
+    <h1>Test Direct View.php API</h1>
+
+    <h2>Test 1: rawurlencode (correct)</h2>
+    <div id="test1">Loading...</div>
+
+    <h2>Test 2: Simple ASCII filename</h2>
+    <div id="test2">Loading...</div>
+
+    <script>
+        // Test 1: rawurlencode version (what PHP does)
+        const url1 = 'view.php?api=content&file=b%C3%A1o%20c%C3%A1o%2001.md';
+        fetch(url1)
+            .then(r => r.text())
+            .then(text => {
+                document.getElementById('test1').innerHTML = `
+                    <p>URL: ${url1}</p>
+                    <p>Response: <pre>${text.substring(0, 300)}</pre></p>
+                `;
+            })
+            .catch(e => {
+                document.getElementById('test1').innerHTML = `Error: ${e.message}`;
+            });
+
+        // Test 2: Check if any file exists
+        fetch('view.php?api=content&file=test.md')
+            .then(r => r.text())
+            .then(text => {
+                document.getElementById('test2').innerHTML = `
+                    <p>URL: view.php?api=content&file=test.md</p>
+                    <p>Response: <pre>${text}</pre></p>
+                `;
+            })
+            .catch(e => {
+                document.getElementById('test2').innerHTML = `Error: ${e.message}`;
+            });
+    </script>
+</body>
+
+</html>

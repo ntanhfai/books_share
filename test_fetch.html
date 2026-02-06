@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test View API</title>
+</head>
+<body>
+    <h1>Test View API</h1>
+    <div id="result">Loading...</div>
+    <script>
+        const filename = 'báo cáo 01.md';
+        const encodedFile = encodeURIComponent(filename);
+        const url = `view.php?api=content&file=${encodedFile}`;
+        
+        document.getElementById('result').innerHTML = `<p>Fetching: ${url}</p>`;
+        
+        fetch(url)
+            .then(response => {
+                document.getElementById('result').innerHTML += `<p>Status: ${response.status}</p>`;
+                return response.text();
+            })
+            .then(text => {
+                const firstChars = text.substring(0, 500);
+                document.getElementById('result').innerHTML += `<p>Response (first 500 chars): <pre>${firstChars}</pre></p>`;
+            })
+            .catch(error => {
+                document.getElementById('result').innerHTML += `<p>Error: ${error.message}</p>`;
+            });
+    </script>
+</body>
+</html>
